@@ -1,0 +1,40 @@
+seed: 42
+base_model: Qwen/Qwen3-0.6B   # or google/gemma-3-1b-it
+output_root: runs_full
+data:
+  dataset_name: meta-math/MetaMathQA
+  num_samples: 15000
+  val_fraction: 0.05
+  min_query_len: 20
+  max_query_len: 1500
+  min_response_len: 20
+  max_response_len: 3000
+  train_dir: data/metamath_clean_train
+  val_dir: data/metamath_clean_val
+  max_length: 1024
+quantization:
+  precision: 4bit        # 4bit | 16bit
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: float16
+adapter:
+  variant: lora          # lora | dora | pissa
+  r: 8
+  lora_alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+training:
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.03
+  optimizer: adamw_torch   # or paged_adamw_8bit
+  micro_batch_size: 8
+  grad_accum_steps: 4
+  epochs: 1
+  logging_steps: 20
+  save_steps: 200
+  eval_steps: 200
+  early_stopping_patience: 3
+tracking:
+  backend: wandb         # wandb | mlflow
+  project: lora-finetuning

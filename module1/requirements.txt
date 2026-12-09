@@ -1,0 +1,9 @@
+# Versions are not pinned yet. After the first successful Colab run,
+# replace this with the output of: pip freeze > requirements.txt
+transformers>=4.51
+peft>=0.14
+bitsandbytes>=0.45
+datasets
+accelerate
+pyyaml
+wandb

@@ -1,0 +1,9 @@
+data/
+runs/
+runs_full/
+wandb/
+mlruns/
+__pycache__/
+*.safetensors
+*.bin
+.env
