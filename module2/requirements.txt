@@ -1,0 +1,10 @@
+# Same stack as Module 1 minus wandb. Not pinned yet: after the first successful Colab run,
+# replace with the output of: pip freeze > requirements.txt
+# (CPU tests were run with transformers 5.27, peft 0.22, torch 2.x; the GPU/4-bit paths are untested.)
+transformers>=4.51
+peft>=0.14
+datasets
+accelerate
+pyyaml
+numpy
+bitsandbytes>=0.45   # only needed for --precision 4bit

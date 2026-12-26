@@ -1,0 +1,25 @@
+# All paths are relative to the module2/ folder unless absolute.
+m1_root: ../module1                  # Module 1 code (prompt + tokenisation are imported from it)
+runs_roots:                          # where Module 1 wrote its run folders
+  - ../module1/runs_full             # full runs
+  - ../module1/runs                  # short test runs (25 steps: pipeline check, not a ranking)
+results_dir: results                 # everything Module 2 writes goes here
+export_dir: exports                  # merged models
+base_revision: null                  # pin a Hub commit hash here once the team agrees on one
+
+evaluation:
+  precision: fp16                    # fp16 | 4bit. Same for every method; fp16 matches the merged model
+  gsm8k_n: null                      # null = all 1,319 test questions
+  gsm8k_file: null                   # local jsonl with {question, answer}; null = download openai/gsm8k
+  max_new_tokens: 320
+  gen_batch_size: 16                 # lower this if a T4 runs out of memory
+  val_n: null                        # null = whole Module 1 validation split
+  ppl_batch_size: 4
+  n_samples: 20                      # rows written to samples.csv for qualitative review
+
+merge:
+  parity_val_n: 32                   # validation examples used for the parity check
+  parity_gen_n: 5                    # GSM8K prompts compared by greedy generation
+  ppl_rel_tol_fp16: 0.01             # design: <= 1% relative perplexity change in half precision
+  ppl_rel_tol_fp32: 0.001            # tighter in fp32 (CPU)
+  top1_agreement_min: 0.98           # share of answer tokens whose argmax is unchanged
